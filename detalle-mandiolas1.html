@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle del producto | Bazar Cavallero</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Roboto', sans-serif;
+  background:#f2f2f2;
+  color:#222;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:#111;
+  color:#fff;
+  padding:1em 2em;
+  display:flex;
+  align-items:center;
+}
+
+header img{ width:65px; }
+
+header h1{
+  flex:1;
+  text-align:center;
+  font-weight:500;
+}
+
+/* ===== MAIN ===== */
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:1.5em;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:#fff;
+  width:100%;
+  max-width:1200px;
+  height:460px;
+  display:flex;
+  gap:2em;
+  padding:1.8em;
+  border-radius:18px;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+/* ===== GALERIA ===== */
+.galeria{
+  flex:1.5;
+  display:flex;
+  gap:1em;
+}
+
+/* MINIATURAS */
+.thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:.6em;
+}
+
+.thumbs img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:10px;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:.3s;
+}
+
+.thumbs img.active{
+  border-color:#6b4a2d;
+}
+
+.thumbs img:hover{
+  transform:scale(1.05);
+}
+
+/* IMAGEN PRINCIPAL */
+.imagen-principal{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.imagen-principal img{
+  max-width:100%;
+  max-height:100%;
+  border-radius:18px;
+  cursor:pointer;
+}
+
+/* ===== INFO ===== */
+.info{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.info h2{
+  font-size:1.7em;
+  margin-bottom:.6em;
+}
+
+.info ul{
+  list-style:none;
+  margin-bottom:1.4em;
+}
+
+.info li{
+  margin-bottom:.5em;
+  padding-left:14px;
+  border-left:4px solid #6b4a2d;
+  line-height:1.4;
+}
+
+.info li::before{
+  content:none;
+}
+
+/* BOTON WP */
+.btn-wp{
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+  padding:.8em 1.6em;
+  border-radius:10px;
+  font-weight:bold;
+  width:fit-content;
+  transition:.3s;
+}
+
+.btn-wp:hover{
+  background:#6b4a2d;
+  transform:translateY(-2px) scale(1.05);
+}
+
+/* ===== VOLVER ===== */
+.volver{
+  text-align:center;
+  margin:1em 0;
+}
+
+.volver a{
+  background:#222;
+  color:#fff;
+  padding:.7em 1.8em;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.volver a:hover{
+  background:#6b4a2d;
+  transform:translateY(-3px);
+}
+/* ===== VOLVER A BUSQUEDA (SIN SCROLL) ===== */
+.btn-volver-busqueda{
+  position:absolute;
+  top:110px; /* debajo del header */
+  left:30px;
+  font-size:.85rem;
+  font-weight:600;
+  color:#6b4a2d;
+  text-decoration:none;
+  background:rgba(255,255,255,.85);
+  padding:.45em .9em;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  transition:.3s;
+  z-index:20;
+}
+
+.btn-volver-busqueda:hover{
+  background:#6b4a2d;
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#111;
+  color:#bbb;
+  padding:1em 2em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  font-size:.9em;
+}
+
+.footer-left{
+  position:absolute;
+  left:2em;
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.footer-link{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:#bbb;
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid #333;
+  transition:
+    background .3s,
+    color .3s,
+    transform .2s,
+    border-color .3s;
+  cursor:pointer;
+}
+
+.footer-link img{
+  width:16px;
+  height:16px;
+  filter:grayscale(1) brightness(1.4);
+  transition:.3s;
+}
+
+.footer-link:hover{
+  background:#6b4a2d;
+  color:#fff;
+  border-color:#6b4a2d;
+  transform:translateY(-2px);
+}
+
+.footer-link:hover img{
+  filter:none;
+}
+
+.footer-center{
+  text-align:center;
+  letter-spacing:.3px;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:16px;
+}
+
+.lb-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  border:none;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.lb-btn:hover{
+  background:#6b4a2d;
+}
+
+.lb-prev{ left:20px; }
+.lb-next{ right:20px; }
+
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:32px;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.modal-close:hover{
+  color:#6b4a2d;
+  transform:scale(1.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .card{
+    flex-direction:column;
+    height:auto;
+  }
+
+  .thumbs{
+    flex-direction:row;
+    justify-content:center;
+  }
+
+  .info{
+    align-items:center;
+    text-align:center;
+  }
+}
+
+@media(max-width:600px){
+  .footer{
+    flex-direction:column;
+    gap:8px;
+    padding:.8em 1em;
+  }
+
+  .footer-left{
+    position:static;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .footer-center{
+    font-size:.85em;
+    opacity:.8;
+  }
+}
+@media (max-width: 768px){
+
+  /* GALERÍA */
+  .galeria{
+    flex-direction:column;
+    align-items:center;
+    gap:1em;
+  }
+
+  /* IMAGEN PRINCIPAL */
+  .imagen-principal{
+    width:100%;
+  }
+
+  .imagen-principal img{
+    width:100%;
+    max-height:320px;
+    object-fit:contain;
+    border-radius:18px;
+  }
+
+  /* MINIATURAS */
+  .thumbs{
+    width:100%;
+    display:flex;
+    gap:.8em;
+    overflow-x:auto;
+    padding:.5em .2em;
+    justify-content:flex-start;
+  }
+
+  .thumbs::-webkit-scrollbar{
+    height:6px;
+  }
+
+  .thumbs::-webkit-scrollbar-thumb{
+    background:#ccc;
+    border-radius:10px;
+  }
+
+  .thumbs img{
+    flex:0 0 auto;
+    width:88px;
+    height:88px;
+    border-radius:14px;
+  }
+
+  /* TAP feedback */
+  .thumbs img:active{
+    transform:scale(1.12);
+  }
+
+  .thumbs img.active{
+    border-color:#6b4a2d;
+    box-shadow:0 0 0 2px rgba(107,74,45,.3);
+  }
+}
+/* ===== FIX SOLO CELULAR ===== */
+@media (max-width: 768px){
+
+  /* galería en columna (ya lo tenías, lo reforzamos) */
+  .galeria{
+    flex-direction:column;
+    align-items:center;
+    gap:1em;
+  }
+
+  /* imagen principal manda */
+  .imagen-principal{
+    width:100%;
+  }
+
+  .imagen-principal img{
+    width:100%;
+    max-height:320px;
+    object-fit:contain;
+  }
+
+  /* miniaturas: más chicas y livianas */
+  .thumbs{
+    width:100%;
+    overflow-x:auto;
+    justify-content:flex-start;
+    gap:.6em;
+    padding:.4em 0;
+  }
+
+  .thumbs img{
+    width:64px;
+    height:64px;
+    border-radius:12px;
+    opacity:.7;
+  }
+
+  .thumbs img.active{
+    opacity:1;
+    border-color:#6b4a2d;
+  }
+
+  /* pista visual de swipe */
+  .imagen-principal::after{
+    content:"‹ deslizar ›";
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:.75em;
+    color:#777;
+    background:rgba(255,255,255,.85);
+    padding:.3em .8em;
+    border-radius:20px;
+  }
+}
+
+/* ===== AJUSTE BOTON VOLVER BUSQUEDA - CELULAR ===== */
+@media(max-width:768px){
+  .btn-volver-busqueda{
+    top:95px;
+    left:15px;
+    font-size:.8rem;
+    padding:.4em .8em;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logobazarblanco.png">
+  <h1>Detalle del producto</h1>
+</header>
+
+<main>
+  <div class="card">
+
+    <div class="galeria">
+      <div class="thumbs">
+        <img src="mandiolanegrayverde1.wep.webp" class="active" onclick="setImg(0)">
+        <img src="mandiola1.2.webp" onclick="setImg(1)">
+        <img src="mandiola1.3.webp" onclick="setImg(2)">
+        <img src="mandola1.4.webp" onclick="setImg(3)">
+      </div>
+
+      <div class="imagen-principal">
+        <img id="mainImg" src="mandiolanegrayverde1.wep.webp" onclick="openLB()">
+      </div>
+    </div>
+
+    <div class="info">
+      <h2>Mandolina Filoshark Cortador Rallador Picador</h2>
+
+      <ul>
+        <li>Modelo Filoshark 170</li>
+        <li>7 cuchillas de acero inoxidable</li>
+        <li>Cortes juliana, rallado y rebanado</li>
+        <li>Papas bastón 6 mm y 12 mm</li>
+        <li>Incluye colador</li>
+      </ul>
+
+      <a class="btn-wp"
+         href="https://wa.me/541166516717?text=Hola%20quiero%20consultar%20el%20precio%20de%20la%20Mandolina%20Filoshark%20modelo%20170"
+         target="_blank">
+        Consultar por WhatsApp
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<div class="volver">
+  <a href="filoshark.html">← Volver a Filoshark</a>
+</div>
+<a href="buscar.html" id="volverBusqueda" class="btn-volver-busqueda">
+  ← Volver a la búsqueda
+</a>
+
+
+<footer class="footer">
+  <div class="footer-left">
+    <a href="https://www.google.com/maps/place/Bazar+cavallero/@-34.5101781,-58.5689683,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcba880c038bbb:0x893ca98cc66ce60f!8m2!3d-34.5101781!4d-58.5663934!16s%2Fg%2F11b7cmjf3_?authuser=0&entry=ttu&g_ep=EgoyMDI2MDEyMS4wIKXMDSoKLDEwMDc5MjA3M0gBUAM%3D" target="_blank" class="footer-link">
+      📍 Ubicación
+    </a>
+
+    <a href="https://www.instagram.com/bazarcavallero/?hl=es" target="_blank" class="footer-link">
+      <img src="instagram.svg"> Instagram
+    </a>
+
+    <a href="https://www.facebook.com/bazarcavallero/?locale=es_LA" target="_blank" class="footer-link">
+      <img src="facebook.svg"> Facebook
+    </a>
+  </div>
+
+  <div class="footer-center">
+    © Bazar Cavallero
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="modal-close" onclick="closeLB()">✕</span>
+  <button class="lb-btn lb-prev" onclick="prev()">‹</button>
+  <img id="lbImg">
+  <button class="lb-btn lb-next" onclick="next()">›</button>
+</div>
+
+<script>
+const imgs=[
+  "mandiolanegrayverde1.wep.webp",
+  "mandiola1.2.webp",
+  "mandiola1.3.webp",
+  "mandola1.4.webp"
+];
+let i=0;
+
+const main=document.getElementById("mainImg");
+const lb=document.getElementById("lightbox");
+const lbImg=document.getElementById("lbImg");
+
+function setImg(n){
+  i=n;
+  main.src=imgs[i];
+  updateThumbs();
+}
+
+function openLB(){
+  lb.style.display="flex";
+  lbImg.src=imgs[i];
+}
+
+function closeLB(){
+  lb.style.display="none";
+}
+
+lb.onclick=e=>{ if(e.target===lb) closeLB(); }
+
+function prev(){
+  i=(i-1+imgs.length)%imgs.length;
+  updateLB();
+}
+
+function next(){
+  i=(i+1)%imgs.length;
+  updateLB();
+}
+
+function updateLB(){
+  lbImg.src=imgs[i];
+  main.src=imgs[i];
+  updateThumbs();
+}
+
+function updateThumbs(){
+  document.querySelectorAll(".thumbs img").forEach((t,idx)=>{
+    t.classList.toggle("active",idx===i);
+  });
+}
+</script>
+<script>
+/* ===== SWIPE PARA CELULAR ===== */
+let startX = 0;
+let endX = 0;
+
+main.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+}, { passive: true });
+
+main.addEventListener("touchend", e => {
+  endX = e.changedTouches[0].clientX;
+  handleSwipe();
+}, { passive: true });
+
+function handleSwipe(){
+  const diff = startX - endX;
+
+  if(Math.abs(diff) < 40) return; // evita toques accidentales
+
+  if(diff > 0){
+    next(); // swipe izquierda
+  } else {
+    prev(); // swipe derecha
+  }
+}
+</script>
+
+
+</body>
+</html>
